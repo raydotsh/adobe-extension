@@ -21,7 +21,7 @@ app.get("/", (_request, response) => {
     ok: true,
     service: "smart-crop-recomposer-backend",
     message: "Backend is running.",
-    provider: "openai",
+    provider: "gemini",
     endpoints: {
       health: "/health",
       generate: "/generate"
@@ -43,7 +43,7 @@ app.use((error, _request, response, _next) => {
 });
 
 app.listen(port, () => {
-  const hasOpenAiKey = Boolean(process.env.OPENAI_API_KEY?.trim());
+  const hasOpenAiKey = Boolean(process.env.GOOGLE_API_KEY?.trim());
   console.log(`Smart Crop Recomposer backend listening on http://localhost:${port}`);
-  console.log(`OpenAI API key: ${hasOpenAiKey ? "loaded" : "MISSING — add OPENAI_API_KEY to backend/.env and restart"}`);
+  console.log(`Gemini API key: ${hasOpenAiKey ? "loaded" : "MISSING — add GOOGLE_API_KEY to backend/.env and restart"}`);
 });

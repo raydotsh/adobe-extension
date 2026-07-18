@@ -1,6 +1,6 @@
 const express = require("express");
 const multer = require("multer");
-const { generateComposition, mapUserError } = require("../services/openai");
+const { generateComposition, mapUserError } = require("../services/gemini");
 
 const router = express.Router();
 

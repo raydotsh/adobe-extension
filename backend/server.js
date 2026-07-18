@@ -1,0 +1,49 @@
+require("dotenv").config();
+
+const express = require("express");
+const cors = require("cors");
+
+const generateRouter = require("./routes/generate");
+
+const app = express();
+const port = Number(process.env.PORT || 3000);
+
+app.use(
+  cors({
+    origin: true,
+    credentials: false
+  })
+);
+app.use(express.json({ limit: "1mb" }));
+
+app.get("/", (_request, response) => {
+  response.json({
+    ok: true,
+    service: "smart-crop-recomposer-backend",
+    message: "Backend is running.",
+    provider: "openai",
+    endpoints: {
+      health: "/health",
+      generate: "/generate"
+    }
+  });
+});
+
+app.get("/health", (_request, response) => {
+  response.json({ ok: true, service: "smart-crop-recomposer-backend" });
+});
+
+app.use("/generate", generateRouter);
+
+app.use((error, _request, response, _next) => {
+  console.error("Unhandled server error:", error);
+  response.status(500).json({
+    error: "Internal server error"
+  });
+});
+
+app.listen(port, () => {
+  const hasOpenAiKey = Boolean(process.env.OPENAI_API_KEY?.trim());
+  console.log(`Smart Crop Recomposer backend listening on http://localhost:${port}`);
+  console.log(`OpenAI API key: ${hasOpenAiKey ? "loaded" : "MISSING — add OPENAI_API_KEY to backend/.env and restart"}`);
+});

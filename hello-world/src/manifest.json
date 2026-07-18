@@ -1,0 +1,29 @@
+{
+    "testId": "1edb7e36-be54-4cae-b8cd-4716d694fcee",
+    "name": "Smart Crop Recomposer",
+    "version": "1.0.0",
+    "manifestVersion": 2,
+    "requirements": {
+        "apps": [
+            {
+                "name": "Express",
+                "apiVersion": 1
+            }
+        ]
+    },
+    "entryPoints": [
+        {
+            "type": "panel",
+            "id": "panel1",
+            "main": "index.html"
+        }
+    ],
+    "permissions": {
+        "network": {
+            "domains": [
+                "http://localhost:3000",
+                "https://localhost:3000"
+            ]
+        }
+    }
+}
